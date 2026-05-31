@@ -1,0 +1,1199 @@
+/* ==========================================================================
+   CINEMATIC DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    /* Premium Color Palette */
+    --clr-soft-pink: #FFB6C1;
+    --clr-blush-pink: #FFC0CB;
+    --clr-lavender: #D8B4FE;
+    --clr-baby-blue: #A5D8FF;
+    --clr-sky-blue: #C7E9FF;
+    --clr-pearl-white: #FFFFFF;
+    --clr-rose-gold: #E8B4A0;
+    
+    /* Branding / Accents */
+    --clr-primary: #ec4899; /* Luxurious Pink */
+    --clr-primary-glow: rgba(236, 72, 153, 0.45);
+    --clr-gold-glow: rgba(232, 180, 160, 0.5);
+    
+    /* Text Palette */
+    --clr-text-dark: #2c2533;
+    --clr-text-medium: #4a3e56;
+    --clr-text-light: #ffffff;
+    
+    /* Glassmorphism Settings */
+    --glass-bg: rgba(255, 255, 255, 0.28);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-blur: 20px;
+    --glass-shadow: 0 12px 40px 0 rgba(236, 72, 153, 0.06),
+                    inset 0 0 12px rgba(255, 255, 255, 0.2);
+    
+    /* Typography Rules */
+    --font-cursive-title: 'Great Vibes', cursive;     /* Cursive Judul */
+    --font-cursive-sub: 'Parisienne', cursive;       /* Alternative cursive */
+    --font-serif-subtitle: 'Playfair Display', serif; /* Subjudul */
+    --font-serif-diary: 'Lora', serif;                /* Diary/Letter body */
+    --font-sans-body: 'Poppins', sans-serif;          /* Interactive elements */
+    --font-sans-alt: 'Inter', sans-serif;             /* Subtexts */
+
+    /* Smooth Cinematic Transitions */
+    --transition-cinematic: 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-medium: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-fast: 0.25s ease;
+}
+
+/* ==========================================================================
+   RESET & SCROLL-LOCK CORE
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100vh;
+    overflow: hidden; /* STRICT RULE: No scrolling allowed */
+    font-family: var(--font-sans-body);
+    color: var(--clr-text-dark);
+    background: linear-gradient(-45deg, 
+        #FFB6C1, 
+        #FFC0CB, 
+        #D8B4FE, 
+        #C7E9FF, 
+        #E8B4A0
+    );
+    background-size: 400% 400%;
+    animation: luxuriousGradient 28s ease infinite;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+@keyframes luxuriousGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Sparkles, light rays, and bokeh canvas */
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   CINEMATIC AMBIENT LIGHTS & GLOWS
+   ========================================================================== */
+.ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.4;
+    z-index: 2;
+    pointer-events: none;
+    animation: floatingGlow 18s ease-in-out infinite alternate;
+}
+
+.bg-glow-pink {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--clr-soft-pink), transparent 70%);
+    top: 5%;
+    left: -10%;
+}
+
+.bg-glow-blue {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--clr-sky-blue), transparent 70%);
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -6s;
+}
+
+.bg-glow-lavender {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--clr-lavender), transparent 70%);
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -3s;
+}
+
+@keyframes floatingGlow {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    50% { transform: translate(60px, -40px) scale(1.15); opacity: 0.45; }
+    100% { transform: translate(-40px, 50px) scale(0.9); opacity: 0.35; }
+}
+
+/* Moving cinematic light rays */
+.cinematic-ray {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.12) 0%, 
+        rgba(255, 255, 255, 0.05) 25%, 
+        rgba(255, 255, 255, 0) 50%, 
+        rgba(255, 255, 255, 0.05) 75%, 
+        rgba(255, 255, 255, 0.12) 100%
+    );
+    background-size: 200% 200%;
+    animation: lightRaysShift 15s linear infinite;
+    mix-blend-mode: overlay;
+    opacity: 0.7;
+}
+
+@keyframes lightRaysShift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 200%; }
+}
+
+/* ==========================================================================
+   PREMIUM MUSIC CONTROLLER (GLOWING INTEGRATION)
+   ========================================================================== */
+.music-controller {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+}
+
+.music-btn {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.15),
+                0 0 15px rgba(255, 255, 255, 0.3);
+    transition: var(--transition-medium);
+    outline: none;
+    position: relative;
+}
+
+.music-btn::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--clr-soft-pink), var(--clr-lavender), var(--clr-baby-blue));
+    z-index: -1;
+    opacity: 0;
+    transition: var(--transition-medium);
+}
+
+.music-btn:hover {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.25),
+                0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.music-btn:hover::before {
+    opacity: 1;
+}
+
+.music-icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--clr-primary);
+    transition: var(--transition-medium);
+    filter: drop-shadow(0 0 3px rgba(236, 72, 153, 0.3));
+}
+
+.music-waves {
+    position: absolute;
+    bottom: 6px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.music-waves span {
+    display: block;
+    width: 2px;
+    background-color: var(--clr-primary);
+    border-radius: 2px;
+}
+
+/* Play/Pause Rotational & Wave States */
+.music-btn:not(.paused) .music-icon {
+    transform: rotate(360deg);
+    animation: spinVinyl 4s linear infinite;
+    opacity: 0.35;
+}
+
+.music-btn:not(.paused) .music-waves {
+    opacity: 1;
+}
+
+.music-waves span:nth-child(1) { height: 4px; }
+.music-waves span:nth-child(2) { height: 8px; }
+.music-waves span:nth-child(3) { height: 10px; }
+.music-waves span:nth-child(4) { height: 6px; }
+
+.music-btn:not(.paused) .music-waves span:nth-child(1) { animation: wavePulse 1.2s ease-in-out infinite alternate; }
+.music-btn:not(.paused) .music-waves span:nth-child(2) { animation: wavePulse 0.8s ease-in-out infinite alternate-reverse; }
+.music-btn:not(.paused) .music-waves span:nth-child(3) { animation: wavePulse 1.4s ease-in-out infinite alternate; }
+.music-btn:not(.paused) .music-waves span:nth-child(4) { animation: wavePulse 0.9s ease-in-out infinite alternate-reverse; }
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wavePulse {
+    0% { height: 3px; }
+    100% { height: 12px; }
+}
+
+/* ==========================================================================
+   SLIDER & CINEMATIC SLIDE TRANSITIONS
+   ========================================================================== */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    z-index: 10;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(25px);
+    transform: scale(0.92) translateY(15px);
+    transition: opacity var(--transition-cinematic), 
+                visibility var(--transition-cinematic), 
+                filter var(--transition-cinematic),
+                transform var(--transition-cinematic);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    padding: 20px;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0px);
+    transform: scale(1) translateY(0);
+    z-index: 15;
+}
+
+.slide-content {
+    width: 100%;
+    max-width: 950px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-content {
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   ULTRA PREMIUM GLASSMORPHISM CARD
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 28px;
+    width: 100%;
+    padding: 35px;
+    position: relative;
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.glass-card:hover {
+    box-shadow: 0 18px 45px 0 rgba(236, 72, 153, 0.12),
+                inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   NAVIGATION BUTTONS
+   ========================================================================== */
+.btn {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    color: var(--clr-primary);
+    font-family: var(--font-sans-body);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-medium);
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.05);
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-25deg);
+    transition: 0.75s ease;
+    opacity: 0;
+}
+
+.btn:hover::after {
+    left: 125%;
+    opacity: 1;
+}
+
+.btn:hover {
+    background: var(--clr-primary);
+    color: white;
+    border-color: var(--clr-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.35);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn .arrow {
+    transition: var(--transition-fast);
+    font-size: 15px;
+}
+
+.btn-next:hover .arrow {
+    transform: translateX(4px);
+}
+
+.btn-back:hover .arrow {
+    transform: translateX(-4px);
+}
+
+.slide-navigation {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 25px;
+    gap: 15px;
+    z-index: 10;
+}
+
+.center-nav {
+    justify-content: center;
+}
+
+.hidden-btn {
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.hidden-btn.show-btn {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   SLIDE 1: OPENING
+   ========================================================================== */
+.opening-card {
+    text-align: center;
+    z-index: 10;
+    max-width: 750px;
+}
+
+.pre-title {
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 7px;
+    color: var(--clr-rose-gold);
+    margin-bottom: 20px;
+    font-family: var(--font-serif-subtitle);
+    opacity: 0;
+    transform: translateY(-15px);
+    animation: fadeInDown 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.5s;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.main-title {
+    font-family: var(--font-serif-subtitle);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: white;
+    margin-bottom: 30px;
+    min-height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    letter-spacing: 0.5px;
+}
+
+/* Dynamic Letter Typewriter and Shimmer Glow */
+.main-title span.letter {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0.7) translateY(10px);
+    animation: letterReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    background: linear-gradient(120deg, 
+        #FFFFFF 0%, 
+        #FFB6C1 35%, 
+        #D8B4FE 70%, 
+        #A5D8FF 100%
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.main-title span.letter.typed {
+    animation-name: letterReveal, shimmerEffect;
+    animation-duration: 0.6s, 6s;
+    animation-delay: 0s, 1s;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: forwards, none;
+}
+
+.main-title span.letter.space {
+    width: 14px;
+}
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes shimmerEffect {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glowing text shadows */
+.text-glow {
+    filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.45))
+            drop-shadow(0 0 25px var(--clr-primary-glow))
+            drop-shadow(0 0 45px rgba(216, 180, 254, 0.25));
+}
+
+/* Typewriter blink cursor */
+.title-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 52px;
+    background-color: var(--clr-pearl-white);
+    margin-left: 5px;
+    animation: cursorPulse 0.8s step-end infinite;
+    vertical-align: middle;
+    box-shadow: 0 0 10px var(--clr-pearl-white), 0 0 20px var(--clr-primary-glow);
+    transition: opacity 1.5s ease;
+}
+
+.title-cursor.fade-out {
+    opacity: 0;
+}
+
+@keyframes cursorPulse {
+    from, to { background-color: transparent; box-shadow: none; }
+    50% { background-color: var(--clr-pearl-white); box-shadow: 0 0 10px var(--clr-pearl-white); }
+}
+
+.heart-pulse-container {
+    font-size: 38px;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.heart-pulse-container.show-heart {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.heart-pulse {
+    display: inline-block;
+    animation: heartCinematicPulse 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.7)) drop-shadow(0 0 30px var(--clr-primary-glow));
+    cursor: pointer;
+}
+
+@keyframes heartCinematicPulse {
+    0% { transform: scale(1) rotate(0deg); }
+    15% { transform: scale(1.18) rotate(-4deg); }
+    30% { transform: scale(1) rotate(0deg); }
+    45% { transform: scale(1.18) rotate(4deg); }
+    70% { transform: scale(1) rotate(0deg); }
+}
+
+/* Keyframes animations slide 1 */
+@keyframes fadeInDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   SLIDE 2: LOVE LETTER
+   ========================================================================== */
+.letter-container {
+    max-width: 680px;
+    height: 82vh;
+    display: flex;
+    flex-direction: column;
+    padding: 38px;
+}
+
+.letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.envelope-badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--clr-rose-gold);
+    font-weight: 600;
+}
+
+.heart-icon {
+    font-size: 20px;
+    color: var(--clr-primary);
+    animation: heartCinematicPulse 2.2s infinite;
+    filter: drop-shadow(0 0 5px rgba(236,72,153,0.3));
+}
+
+.letter-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Minimal Custom Scrollbar for letter */
+.letter-body::-webkit-scrollbar {
+    width: 4px;
+}
+.letter-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+.letter-body::-webkit-scrollbar-thumb {
+    background: rgba(236, 72, 153, 0.2);
+    border-radius: 10px;
+}
+
+.letter-text {
+    font-family: var(--font-serif-diary);
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--clr-text-dark);
+    white-space: pre-wrap;
+    text-align: justify;
+}
+
+.letter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 16px;
+    background-color: var(--clr-primary);
+    margin-left: 3px;
+    animation: cursorPulse 0.9s step-end infinite;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   SLIDE 3: OUR JOURNEY (PREMIUM PICTURE FRAMES)
+   ========================================================================== */
+.journey-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slide-title {
+    font-family: var(--font-serif-subtitle);
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    letter-spacing: 1px;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    width: 100%;
+}
+
+.journey-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px;
+    height: 60vh;
+    border-radius: 24px;
+}
+
+.photo-frame {
+    width: 100%;
+    height: 72%;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    border: 4px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-medium);
+}
+
+.journey-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(236, 72, 153, 0.18));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    opacity: 0;
+    transition: var(--transition-medium);
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px white);
+}
+
+.journey-card:hover .photo-frame {
+    transform: scale(1.03) translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.25),
+                0 0 25px rgba(255, 255, 255, 0.35);
+}
+
+.journey-card:hover .journey-img {
+    transform: scale(1.08);
+}
+
+.journey-card:hover .photo-overlay {
+    opacity: 1;
+}
+
+.journey-text {
+    font-family: var(--font-serif-diary);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--clr-text-dark);
+    text-align: center;
+    margin-top: 18px;
+    font-weight: 500;
+    font-style: italic;
+    padding: 0 10px;
+}
+
+/* ==========================================================================
+   SLIDE 4: MEMORIES & GRATITUDE
+   ========================================================================== */
+.memories-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.memories-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.memory-card {
+    padding: 10px;
+    height: 24vh;
+}
+
+.memory-card .photo-frame {
+    height: 100%;
+    border-radius: 14px;
+    border-width: 3px;
+}
+
+.memory-card:hover .photo-frame {
+    transform: scale(1.04) translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.22);
+}
+
+.diary-card {
+    width: 100%;
+    height: 36vh;
+    padding: 28px;
+    overflow-y: auto;
+}
+
+.diary-card::-webkit-scrollbar {
+    width: 4px;
+}
+.diary-card::-webkit-scrollbar-thumb {
+    background: rgba(236, 72, 153, 0.2);
+    border-radius: 10px;
+}
+
+.diary-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.diary-p {
+    font-family: var(--font-serif-diary);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--clr-text-medium);
+    text-align: justify;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.diary-p.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   SLIDE 5: ENDING & BRAND CREDITS
+   ========================================================================== */
+.ending-card {
+    text-align: center;
+    max-width: 720px;
+    padding: 45px 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ending-title {
+    font-family: var(--font-serif-subtitle);
+    font-size: 38px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 25px;
+    line-height: 1.3;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.slide.active .ending-title {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.ending-message {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 25px;
+    transition: opacity 1s ease;
+}
+
+.ending-p {
+    font-family: var(--font-serif-diary);
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--clr-text-dark);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity var(--transition-cinematic), transform var(--transition-cinematic);
+}
+
+.slide.active .ending-p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delayed reveals for ending paragraphs */
+.ending-p:nth-child(1) { transition-delay: 0.5s; }
+.ending-p:nth-child(2) { transition-delay: 1.5s; }
+.ending-p:nth-child(3) { transition-delay: 2.5s; }
+.ending-p.highlight  { 
+    transition-delay: 3.7s;
+    font-family: var(--font-serif-subtitle);
+    font-size: 19px;
+    font-style: italic;
+    color: var(--clr-primary);
+    font-weight: 600;
+    filter: drop-shadow(0 0 10px rgba(236,72,153,0.15));
+}
+
+/* Credits Zone & signature roll */
+.credits-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    min-height: 110px;
+    position: relative;
+    z-index: 5;
+}
+
+.credit-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    font-family: var(--font-sans-alt);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--clr-rose-gold);
+    margin-bottom: 5px;
+}
+
+.credit-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.name-signature {
+    font-family: var(--font-cursive-title) !important;
+    font-size: 46px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: none !important;
+    background: linear-gradient(135deg, #FFFFFF, #ec4899, #D8B4FE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.4));
+    font-weight: normal;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+}
+
+/* Glowing soft backlight circle behind credit name */
+.credits-zone::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.15), transparent 70%);
+    z-index: -1;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.credits-zone.backlight::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.heart-burst-zone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   FLOATING HEARTS FX SYSTEM (CINEMATIC)
+   ========================================================================== */
+#heartsContainer, #cinematicHeartsContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#cinematicHeartsContainer {
+    z-index: 18; /* Above glass cards but below blackout */
+}
+
+.floating-heart {
+    position: absolute;
+    pointer-events: none;
+    fill: var(--clr-primary);
+    opacity: 0.6;
+    z-index: 4;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+}
+
+.burst-heart {
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    fill: var(--clr-primary);
+    transform: scale(0);
+}
+
+/* ==========================================================================
+   CINEMATIC ENDING BLACKOUT OVERLAY
+   ========================================================================== */
+.cinematic-blackout {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 4s cubic-bezier(0.25, 1, 0.5, 1),
+                visibility 4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cinematic-blackout.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cinematic-final-text {
+    font-family: var(--font-serif-subtitle);
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0);
+    letter-spacing: 3px;
+    transform: scale(0.95);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0);
+    transition: color 3.5s ease 2s,
+                text-shadow 3.5s ease 2s,
+                transform 4s cubic-bezier(0.25, 1, 0.5, 1) 2s;
+    text-align: center;
+    padding: 20px;
+}
+
+.cinematic-blackout.active .cinematic-final-text {
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8),
+                 0 0 45px var(--clr-primary-glow);
+    transform: scale(1);
+}
+
+.cinematic-blackout.darken-more .cinematic-final-text {
+    color: rgba(255, 255, 255, 0);
+    text-shadow: 0 0 35px rgba(255, 255, 255, 0);
+    transition: color 3s ease, text-shadow 3s ease;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE FRIENDLY)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .journey-grid {
+        gap: 20px;
+    }
+    .journey-card {
+        height: 58vh;
+        padding: 15px;
+    }
+    .photo-frame {
+        height: 68%;
+    }
+    .main-title { font-size: 52px; }
+}
+
+@media (max-width: 768px) {
+    /* Premium fonts resize */
+    .main-title { font-size: 40px; min-height: 60px; }
+    .title-cursor { height: 36px; }
+    .pre-title { font-size: 18px; letter-spacing: 5px; }
+    .slide-title { font-size: 28px; margin-bottom: 20px; }
+    .ending-title { font-size: 25px; margin-bottom: 18px; }
+    .name-signature { font-size: 38px !important; min-height: 50px; }
+    
+    /* Premium layouts mobile optimization */
+    .glass-card {
+        padding: 20px;
+        border-radius: 22px;
+    }
+    
+    /* Slide 2: Love Letter */
+    .letter-container {
+        height: 80vh;
+        padding: 22px;
+    }
+    .letter-text {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+    
+    /* Slide 3: Our Journey */
+    .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .journey-card {
+        height: 33vh;
+        padding: 12px;
+    }
+    .journey-text {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 8px;
+    }
+    .photo-frame {
+        height: 72%;
+        border-width: 3px;
+    }
+    
+    /* Slide 4: Memories Gallery */
+    .memories-gallery {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+    .memory-card {
+        height: 11vh;
+        padding: 4px;
+    }
+    .memory-card .photo-frame {
+        border-width: 2px;
+        border-radius: 8px;
+    }
+    .diary-card {
+        height: 41vh;
+        padding: 18px;
+    }
+    .diary-p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    
+    /* Slide 5: Ending */
+    .ending-card {
+        padding: 30px 18px;
+    }
+    .ending-p {
+        font-size: 12.5px;
+        line-height: 1.6;
+    }
+    .ending-p.highlight {
+        font-size: 15.5px;
+    }
+    
+    .btn {
+        padding: 10px 22px;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .music-btn {
+        width: 44px;
+        height: 44px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title { font-size: 32px; }
+    .pre-title { font-size: 14px; }
+    .name-signature { font-size: 34px !important; }
+    
+    .letter-container {
+        height: 78vh;
+    }
+    .journey-card {
+        height: 30vh;
+    }
+    .diary-card {
+        height: 38vh;
+    }
+    .memory-card {
+        height: 9vh;
+    }
+}
+
+@media (max-height: 600px) {
+    /* Landscape small devices */
+    .journey-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .journey-card {
+        height: 50vh;
+    }
+}

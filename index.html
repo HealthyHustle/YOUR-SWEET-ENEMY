@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kevin Giri Paramarta 🤍</title>
+
+    <!-- Google Fonts for Breathtaking Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Parisienne&family=Alex+Brush&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Cinzel:wght@400..900&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Canvas for Sparkles, Light Rays, and Bokeh -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Cinematic Ambient Light Rays & Glow Overlays -->
+    <div class="ambient-glow bg-glow-pink"></div>
+    <div class="ambient-glow bg-glow-blue"></div>
+    <div class="ambient-glow bg-glow-lavender"></div>
+    <div class="cinematic-ray"></div>
+
+    <!-- Music Controller Container in top right -->
+    <div class="music-controller">
+        <button id="musicBtn" aria-label="Toggle Music" class="music-btn paused">
+            <svg class="music-icon" viewBox="0 0 24 24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+            <div class="music-waves">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Main Container for Slide System -->
+    <main class="slider-container">
+
+        <!-- SLIDE 1: OPENING -->
+        <section class="slide active" id="slide1">
+            <div class="slide-content center-content">
+                <div class="opening-card">
+                    <h2 class="pre-title">HAPPY BIRTHDAY</h2>
+                    <!-- Placeholder that will be dynamically animated with letter-by-letter typewriter and glow -->
+                    <h1 class="main-title text-glow" id="openingName"></h1>
+
+                    <div class="heart-pulse-container" id="openingHeartContainer">
+                        <span class="heart-pulse">🤍</span>
+                    </div>
+
+                    <button class="btn btn-next hidden-btn" id="openingNextBtn" data-next="slide2">
+                        Next <span class="arrow">➜</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: LOVE LETTER -->
+        <section class="slide" id="slide2">
+            <div class="slide-content">
+                <div class="letter-container glass-card">
+                    <div class="letter-header">
+                        <span class="envelope-badge">Surat Cinta Digital</span>
+                        <span class="heart-icon">🤍</span>
+                    </div>
+                    <div class="letter-body">
+                        <div id="typewriterText" class="letter-text"></div>
+                    </div>
+                    <div class="slide-navigation">
+                        <button class="btn btn-back" data-prev="slide1">
+                            <span class="arrow">⬅</span> Back
+                        </button>
+                        <button class="btn btn-next" data-next="slide3">
+                            Next <span class="arrow">➜</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: OUR JOURNEY -->
+        <section class="slide" id="slide3">
+            <div class="slide-content">
+                <div class="journey-container">
+                    <h2 class="slide-title">Our Journey</h2>
+
+                    <div class="journey-grid">
+                        <!-- Photo 1 -->
+                        <div class="journey-card glass-card hover-glow">
+                            <div class="photo-frame">
+                                <img src="assets/3.jpeg" alt="Nemenin cari kerja" class="journey-img">
+                                <div class="photo-overlay">🤍</div>
+                            </div>
+                            <p class="journey-text">"Aku happy bisa nemenin kamu di masa-masa kamu cari kerja 🤍"</p>
+                        </div>
+
+                        <!-- Photo 2 -->
+                        <div class="journey-card glass-card hover-glow">
+                            <div class="photo-frame">
+                                <img src="assets/5.jpeg" alt="Kesempatan baru" class="journey-img">
+                                <div class="photo-overlay">🤍</div>
+                            </div>
+                            <p class="journey-text">"Dan aku bangga masih ada di sampingmu ketika satu per satu pintu
+                                kesempatan barumu mulai terbuka 🤍"</p>
+                        </div>
+                    </div>
+
+                    <div class="slide-navigation">
+                        <button class="btn btn-back" data-prev="slide2">
+                            <span class="arrow">⬅</span> Back
+                        </button>
+                        <button class="btn btn-next" data-next="slide4">
+                            Next <span class="arrow">➜</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: MEMORIES & GRATITUDE -->
+        <section class="slide" id="slide4">
+            <div class="slide-content">
+                <div class="memories-container">
+                    <h2 class="slide-title">Memories & Gratitude</h2>
+
+                    <!-- 3 Photos Elegant Modern Premium Layout -->
+                    <div class="memories-gallery">
+                        <div class="memory-card glass-card hover-glow">
+                            <div class="photo-frame">
+                                <img src="assets/Cuplikan layar 2026-06-01 011009.jpg" alt="Memory 1"
+                                    class="journey-img">
+                                <div class="photo-overlay">🤍</div>
+                            </div>
+                        </div>
+
+                        <div class="memory-card glass-card hover-glow">
+                            <div class="photo-frame">
+                                <img src="assets/2.jpeg" alt="Memory 2" class="journey-img">
+                                <div class="photo-overlay">🤍</div>
+                            </div>
+                        </div>
+
+                        <div class="memory-card glass-card hover-glow">
+                            <div class="photo-frame">
+                                <img src="assets/4.jpeg" alt="Memory 3" class="journey-img">
+                                <div class="photo-overlay">🤍</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diary Container -->
+                    <div class="diary-card glass-card">
+                        <div class="diary-body">
+                            <p class="diary-p fade-in-p">Melihat foto ini membuatku tersenyum. Rasanya seperti baru
+                                kemarin kita melewati hari-hari itu bersama. Hari-hari ketika kamu masih sibuk mencari
+                                kesempatan, mengirim lamaran ke sana-sini, menunggu kabar yang belum tentu datang, dan
+                                berusaha tetap kuat meskipun keadaan sering kali tidak sesuai harapan.
+                                Aku bahagia karena pernah ada di sampingmu pada masa-masa yang tidak mudah itu. Aku
+                                masih ingat bagaimana kamu berusaha mencari peluang, mengirim lamaran ke berbagai
+                                tempat, menunggu kabar yang kadang datang dan kadang tidak, menghadapi penolakan yang
+                                mungkin diam-diam menyakitkan, tetapi tetap memilih untuk bangkit lagi keesokan harinya.
+
+                                Terima kasih sudah mengizinkanku menjadi saksi dari perjuanganmu. Aku bersyukur bisa
+                                menemanimu di masa ketika semuanya masih terasa penuh ketidakpastian. Dan hari ini,
+                                melihat satu per satu pintu kesempatan mulai terbuka untukmu, melihatmu mulai
+                                mendapatkan pekerjaan dan membangun langkahmu sedikit demi sedikit, hatiku ikut bahagia
+                                dan bangga. Bangga bukan karena seberapa besar pencapaianmu, tetapi karena aku tahu
+                                betapa kerasnya kamu berjuang untuk sampai di titik ini.
+
+                                Semoga di setiap proses hidupmu, di setiap mimpi yang sedang kamu kejar, dan di setiap
+                                langkah besar yang akan datang, masih ada aku di duniamu. Sama seperti hari ini, aku
+                                ingin tetap menjadi orang yang ikut bersorak ketika kamu berhasil, yang ikut menguatkan
+                                ketika kamu lelah, dan yang tetap menggenggam tanganmu ketika jalan terasa berat.
+
+                                Aku tidak berharap kamu mengingatku karena merasa berutang atas apa pun yang pernah kita
+                                lalui. Aku hanya berharap suatu hari nanti, ketika hidupmu jauh lebih baik, ketika
+                                doa-doamu satu per satu terwujud, dan ketika kamu melihat ke belakang, kamu akan
+                                tersenyum mengingat bahwa pernah ada seorang perempuan yang percaya padamu bahkan ketika
+                                dunia belum sepenuhnya melihat potensimu.
+
+                                Aku harap kamu tidak melupakan cerita-cerita kecil yang pernah kita perjuangkan bersama.
+                                Tentang hari-hari ketika kita hanya bisa saling menguatkan lewat kata-kata. Tentang
+                                masa-masa ketika harapan terasa jauh, tetapi kita tetap memilih untuk percaya bahwa
+                                semuanya akan membaik. Tentang perjalanan panjang yang mungkin tidak sempurna, tetapi
+                                penuh cinta dan ketulusan.
+
+                                Dan jika suatu hari nanti kamu sudah berdiri di tempat yang tinggi, aku harap yang
+                                bertambah bukan hanya kesuksesanmu, tetapi juga rasa syukurmu terhadap perjalanan yang
+                                membawamu ke sana. Karena di antara begitu banyak langkah yang telah kamu tempuh, ada
+                                jejak-jejak kecil kita yang pernah berjalan berdampingan.
+
+                                Aku bangga padamu, selalu. Dan sampai kapan pun, salah satu hal yang akan paling aku
+                                syukuri adalah pernah menemanimu berjuang dari titik nol, lalu melihatmu perlahan
+                                menjadi versi dirimu yang hari ini.
+
+                                Tapi di hari yang spesial ini, aku juga ingin meminta maaf. Maaf karena selama
+                                menemanimu berproses, aku tidak selalu menjadi pasangan yang sempurna. Ada saat-saat
+                                ketika aku terlalu banyak menuntut, terlalu keras dengan kata-kataku, terlalu egois
+                                dengan perasaanku sendiri, atau justru menambah beban ketika yang kamu butuhkan hanyalah
+                                seseorang untuk mendengarkan. Maaf untuk semua kekurangan itu. Terima kasih karena di
+                                tengah segala ketidaksempurnaanku, kamu tetap memilih untuk bertahan dan tetap
+                                menggenggam tanganku.
+
+                                Karena bagiku, cinta bukan tentang siapa yang datang saat semuanya sudah baik-baik saja.
+                                Cinta adalah tentang siapa yang memilih bertahan, tumbuh, dan berjuang bersama sejak
+                                awal. Dan sampai hari ini, salah satu hal yang paling aku syukuri adalah bisa menemanimu
+                                dalam perjalanan itu.
+
+                                Aku bangga padamu. Aku bangga dengan semua yang sudah kamu perjuangkan. Dan semoga,
+                                seiring bertambahnya usia, bertambah pula alasan bagi kita untuk terus memilih satu sama
+                                lain, apa pun bentuk kehidupan yang akan kita hadapi nanti. 🤍</p>
+                        </div>
+                    </div>
+
+                    <div class="slide-navigation">
+                        <button class="btn btn-back" data-prev="slide3">
+                            <span class="arrow">⬅</span> Back
+                        </button>
+                        <button class="btn btn-next" data-next="slide5">
+                            Next <span class="arrow">➜</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: ENDING -->
+        <section class="slide" id="slide5">
+            <div class="slide-content center-content">
+                <div class="ending-card glass-card">
+                    <!-- Title Reveal -->
+                    <h1 class="ending-title text-glow" id="endingTitle">ENJOY YOUR BIRTHDAY SAYANGKUUU 🤍</h1>
+
+                    <!-- Love Paragraphs -->
+                    <div class="ending-message" id="endingMessage">
+                        <p class="ending-p highlight">PLEASEEE, Love me without loving another girl secreatly. 🤍</p>
+                    </div>
+
+                    <!-- Credits Zone -->
+                    <div class="credits-zone" id="creditsZone">
+                        <div class="credit-step" id="creditMade">Made with love</div>
+                        <div class="credit-step" id="creditBy">by Pungki Oktavianingsih</div>
+                        <div class="credit-step name-signature" id="creditName"></div>
+                    </div>
+
+                    <div class="heart-burst-zone" id="heartBurstZone"></div>
+
+                    <div class="slide-navigation center-nav" id="endingNav">
+                        <button class="btn btn-back" data-prev="slide4">
+                            <span class="arrow">⬅</span> Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive & Automated Heart Floating Containers -->
+    <div id="heartsContainer"></div>
+    <div id="cinematicHeartsContainer"></div>
+
+    <!-- Cinematic Ending Full Screen Overlay -->
+    <div class="cinematic-blackout" id="cinematicBlackout">
+        <div class="cinematic-final-text" id="finalGratefulText">Forever grateful for you 🤍</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
